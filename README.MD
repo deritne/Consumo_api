@@ -35,3 +35,19 @@ Certifique-se de ter o [Node.js](https://nodejs.org/) instalado em sua máquina 
 4. Acessar a Aplicação:
     Abra o seu navegador web de preferência e acesse o endereço fornecido no terminal:
     http://localhost:3000
+
+### Scripts e Protocolos de Validação
+Para comprovar a eficiência das técnicas aplicadas (como o tratamento de erros e o cache em memória), utilize os roteiros de teste abaixo:
+
+Roteiro de Teste 1: Validação do Fluxo com CEP (Location Bias)
+Na barra de pesquisa da aplicação, digite um CEP válido (ex: 79002-130) e pressione Enter ou clique em buscar.
+O que deve acontecer: O backend interceptará o CEP através da Expressão Regular, consultará o ViaCEP, preencherá o nome da rua/cidade silenciosamente e direcionará o mapa para Campo Grande - MS (ou a cidade correspondente), exibindo pontos de interesse locais relevantes de forma muito mais precisa.
+
+Roteiro de Teste 2: Comprovação do Cache em Memória (Performance Absoluta)
+Abra as Ferramentas do Desenvolvedor do seu navegador e clique na aba Network/Rede.
+Na barra de pesquisa do sistema, faça uma busca inédita por um termo (ex: Posto de Combustível).
+Observe o tempo de resposta na aba Network (deverá marcar algo entre 250ms e 600ms).
+Limpe o campo de busca, digite exatamente o mesmo termo (Posto de Combustível) e clique em buscar novamente.
+Comprovação Técnica: * A aba Network mostrará que nenhuma nova requisição de rede foi feita.
+A interface da aplicação exibirá uma etiqueta visual explícita indicando: "Dados carregados do Cache".
+O tempo de renderização cai para menos de 1ms, provando a eficácia da coleção Map().
